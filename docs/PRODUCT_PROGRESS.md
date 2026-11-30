@@ -80,6 +80,12 @@
 
 ## 三、历史版本更新与 Bug 修复全量记录
 
+### `main`（待发版）
+
+#### Windows 渲染性能
+- **Windows** 主渲染循环改用 `CompositingQualityHighSpeed`：GDI+ 的 `HighQuality` 会对每一次填充（包括完全不透明的色块）走逐像素 gamma 校正的软件合成路径。2x 720×640 实测整帧约 25.6ms，改后约 4.9ms；1080×960 从约 52.6ms 降到约 8.8ms。抗锯齿仍由 `SmoothingModeHighQuality` 控制，眼睛的 80×80 超采样合成保留 `HighQuality`；与 HighQuality 帧逐像素对比平均差约 1.06/255，差异集中在半透明边缘。
+- **Windows** 键帽图例每帧重建 60+ 次 GDI+ `Font` 也有开销；改为缓存 `FontFamily`/`Font` 与 `StringFormat` 后，2x 720×640 进一步降到约 4.4ms，1080×960 降到约 6.7ms；与只改合成模式时逐像素一致。
+
 ### `v1.6.3`（2026-11-30）
 
 - **README 收录社区鸿蒙 PC 移植版（2026-11-30）**：英 / 中 / 俄三份 README 的「生态与工具」表格新增 [kurocatforharmonyos](https://github.com/544138272/kurocatforharmonyos)（[#66](https://github.com/chanke17/KuroCat/issues/66)）。
@@ -96,6 +102,7 @@
 #### 手柄模式
 - 经典小黑猫用长尾绕三圈悬住朝向自己的手柄。单键抬同侧爪，双键抬双爪，按键气泡即时跟随输入，摇杆可驱动视线。
 - 首次连接时可确认 Xbox、PlayStation 或 Nintendo Switch 布局，之后可在「设置 → 互动 → 手柄模式」里改选、自动询问或关闭。macOS 读取 Game Controller，Windows 读取 XInput 和 Raw Input HID，Linux 读取 evdev 或 joydev。
+
 
 #### 按键气泡与多语言界面
 - 按键气泡根据系统公开的当前键盘布局显示基础字符，实体键位继续驱动猫爪和键盘动画。输入法候选及组合文本沿用按键标签（#69 / #71）。
